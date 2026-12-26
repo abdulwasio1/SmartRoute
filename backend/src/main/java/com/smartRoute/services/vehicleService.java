@@ -1,12 +1,17 @@
 package com.smartRoute.services;
 
+import com.smartRoute.Exceptions.ResourceNotFoundException;
 import com.smartRoute.dto.*;
 import com.smartRoute.entity.*;
 import com.smartRoute.repository.*;
 import jakarta.transaction.*;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class vehicleService {
@@ -14,6 +19,35 @@ public class vehicleService {
 
     public vehicleService(vehicleRepo vehicle_Repo) {
         this.vehicle_Repo = vehicle_Repo;
+    }
+
+    @Transactional
+    public void deleteVehicle(int id) {
+        vehicle vehicleFindByID  = vehicle_Repo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with id " + id));
+        vehicle_Repo.delete(vehicleFindByID);
+
+        //Why find the vehicle first?
+        //
+        //Because we want to return 404 Not Found if the requested vehicle doesn't exist.
+
+    }
+
+    public vehicleResponse updateVehicle(int id, @Valid vehicleRequest request) {
+        vehicle existingVehicle  = vehicle_Repo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found  with id " + id));
+        //ab hame wo vehicle mil gye jisko update krna ha
+        //ab updated values kaha pare - wo values request variable ma pre han
+        //ab hame wo values request sa leke existingVehicle ma dalne ha
+
+        mapRequestToEntity(request,existingVehicle);
+        // ab updated values existingVehicle ma aa gye han, ab hame inko database ma save krna through repo
+
+        vehicle updatedVehicle = vehicle_Repo.save(existingVehicle);
+        //ham updated vehicle ko save kr rhe ha
+        //now hame return response krna ha to hame vehicle ko response ma convert krna pare ga
+
+        return mapToResponse(existingVehicle);
     }
 
     @Transactional
@@ -31,6 +65,8 @@ public class vehicleService {
         return mapToResponse(savedVehicle); //convert back that object into request bcz our controller again need JSON file to send to the UI
     }
 
+
+
     private vehicleResponse mapToResponse(vehicle savedVehicle) {
         return new vehicleResponse(
                 savedVehicle.getId(),
@@ -42,6 +78,15 @@ public class vehicleService {
                 savedVehicle.getFuelConsumptionKmPerLitres(),
                 savedVehicle.getFuelType()
         );
+    }
+
+    public List<vehicleResponse> getAllVehicles() {
+
+        List<vehicle> vehicles = vehicle_Repo.findAll();
+
+        return vehicles.stream()
+                .map(this::mapToResponse)
+                .toList();
     }
 
     private void validateVehicle(vehicleRequest request) {
@@ -117,5 +162,12 @@ public class vehicleService {
         vehicle.setFuelTankCapacityLitres(request.getFuelTankCapacityLitres());
         vehicle.setFuelConsumptionKmPerLitres(request.getFuelConsumptionKmPerLitre());
         vehicle.setFuelType(request.getFuelType());
+    }
+
+    public vehicleResponse findVehicleByID(int id) {
+        vehicle veh = vehicle_Repo.findById(id).
+                orElseThrow(() ->  new ResourceNotFoundException("Vehicle not found with ID: " + id));
+        return mapToResponse(veh);
+
     }
 }

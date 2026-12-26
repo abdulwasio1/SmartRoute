@@ -1,0 +1,63 @@
+
+package com.smartRoute.Exceptions;
+
+import com.smartRoute.Exceptions.ResourceNotFoundException;
+import com.smartRoute.dto.errorResponse;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    // Resource not found: 404
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<errorResponse> handleNotFound(
+            ResourceNotFoundException ex) {
+
+        errorResponse error = new errorResponse(
+                404,
+                "Not Found",
+                ex.getMessage()
+        );
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(error);
+    }
+
+    // Invalid request data: 400
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<errorResponse> handleValidationErrors(
+            MethodArgumentNotValidException ex) {
+
+        String message = ex.getBindingResult()
+                .getFieldErrors()
+                .stream()
+                .map(error -> error.getField() + ": " + error.getDefaultMessage())
+                .findFirst()
+                .orElse("Invalid request data");
+
+        errorResponse error = new errorResponse(
+                400,
+                "Bad Request",
+                message
+        );
+
+        return ResponseEntity.badRequest().body(error);
+    }
+
+    // Business rule violations: 400
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<errorResponse> handleBadRequest(
+            IllegalArgumentException ex) {
+
+        errorResponse error = new errorResponse(
+                400,
+                "Bad Request",
+                ex.getMessage()
+        );
+
+        return ResponseEntity.badRequest().body(error);
+    }
+}
