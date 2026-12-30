@@ -52,6 +52,22 @@ public class GlobalExceptionHandler {
         return ResponseEntity.badRequest().body(error);
     }
 
+    // Invalid stored data or business state: 422
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<errorResponse> handleIllegalState(
+            IllegalStateException ex) {
+
+        errorResponse error = new errorResponse(
+                422,
+                "Unprocessable Entity",
+                ex.getMessage()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.UNPROCESSABLE_ENTITY)
+                .body(error);
+    }
+
     // Business rule violations: 400
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<errorResponse> handleBadRequest(
@@ -67,11 +83,17 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(EntityNotFoundException.class)
-    public ResponseEntity<String> handleEntityNotFound(
+    public ResponseEntity<errorResponse> handleEntityNotFound(
             EntityNotFoundException ex) {
+
+        errorResponse error = new errorResponse(
+                404,
+                "Not Found",
+                ex.getMessage()
+        );
 
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
-                .body(ex.getMessage());
+                .body(error);
     }
 }

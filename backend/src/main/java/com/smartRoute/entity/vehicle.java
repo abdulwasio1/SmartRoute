@@ -29,6 +29,7 @@ public class vehicle {
     private vehicleType type;
 
     private BigDecimal batteryCapacityKwh;
+    @Column(precision = 10, scale = 3)
     private BigDecimal energyConsumptionKwhPerKm;
     private BigDecimal fuelTankCapacityLitres;
     private BigDecimal fuelConsumptionKmPerLitres;
