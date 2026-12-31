@@ -68,6 +68,21 @@ public class GlobalExceptionHandler {
                 .body(error);
     }
 
+
+    @ExceptionHandler(ExternalServiceException.class)
+    public ResponseEntity<errorResponse> handleExternalServiceException(
+            ExternalServiceException ex) {
+
+        errorResponse error = new errorResponse(
+                503,
+                "Service Unavailable",
+                ex.getMessage()
+        );
+
+        return new ResponseEntity<>(error, HttpStatus.SERVICE_UNAVAILABLE);
+    }
+
+
     // Business rule violations: 400
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<errorResponse> handleBadRequest(
