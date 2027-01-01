@@ -282,12 +282,11 @@ public class EnergyAwareDijkstra {
             );
         }
 
-        if (percentage == null
-                || percentage.compareTo(ZERO) < 0
+        if (percentage == null || percentage.compareTo(ZERO) < 0
                 || percentage.compareTo(HUNDRED) > 0) {
 
             throw new IllegalArgumentException(
-                    "Energy percentage must be between 0 and 100."
+                    "Energy percentage must be in between 0 and 100."
             );
         }
     }
