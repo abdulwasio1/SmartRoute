@@ -46,7 +46,7 @@ public class EnergyCalculationService {
             throw new IllegalStateException("Vehicle type is not configured");
         }
 
-        if (selectedVehicle.getType() == vehicleType.EV) {
+        if (vehicleType.isElectric(selectedVehicle.getType())) {
             return calculateElectricEnergy(
                     selectedVehicle, percentage, distance
             );

@@ -1,0 +1,11 @@
+# Keep local IDE run configurations and credentials out of source control.
+.idea/
+*.iml
+*.iws
+*.ipr
+.env
+.env.*
+!.env.example
+**/target/
+*.log
+.DS_Store

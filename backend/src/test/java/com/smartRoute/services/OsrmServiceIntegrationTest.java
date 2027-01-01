@@ -22,6 +22,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 class OsrmServiceIntegrationTest {
 
     @Test
+    @org.junit.jupiter.api.condition.EnabledIfSystemProperty(named = "liveOsrm", matches = "true")
     void shouldFetchRouteFromOsrm() {
 
         RestClient restClient = RestClient.builder()

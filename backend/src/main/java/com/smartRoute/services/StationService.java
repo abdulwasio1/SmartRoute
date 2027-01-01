@@ -3,6 +3,7 @@ package com.smartRoute.services;
 
 import com.smartRoute.dto.StationRequestDTO;
 import com.smartRoute.dto.StationResponseDTO;
+import com.smartRoute.dto.StationDetailsDTO;
 import com.smartRoute.entity.Station;
 import com.smartRoute.entity.StationPrice;
 import com.smartRoute.repository.StationRepository;
@@ -57,6 +58,30 @@ public class StationService {
                 );
 
         return mapEntityToResponse(station);
+    }
+
+    // Load collections only for an opened station, never for the whole map.
+    @Transactional(readOnly = true)
+    public StationDetailsDTO details(Long id) {
+        var station = stationRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Station not found with ID: " + id));
+        var hours = station.getHours();
+        var price = station.getPrice();
+        String schedule = hours == null ? null : hours.getText();
+        if (hours != null && hours.getFrom() != null && hours.getTo() != null
+                && (schedule == null || schedule.isBlank() || schedule.equalsIgnoreCase("Hours not listed"))) {
+            schedule = hours.getFrom() + " – " + hours.getTo();
+        }
+        return new StationDetailsDTO(station.getConnectors().stream()
+                .filter(label -> label != null && !label.isBlank()).toList(),
+                station.getPaymentOptions().stream().filter(java.util.Objects::nonNull)
+                        .map(option -> option.getLabel() != null ? option.getLabel() : option.getId())
+                        .filter(label -> label != null && !label.isBlank()).toList(),
+                schedule,
+                hours != null && Boolean.TRUE.equals(hours.getOpen24h()),
+                price == null ? null : price.getCurrency(),
+                price == null ? null : price.getPer(),
+                station.getLastSyncedAt());
     }
 
     // Update a station

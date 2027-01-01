@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 148">
+<defs>
+<linearGradient id="metal" x1=".4" y1="0" x2=".52" y2="1"><stop stop-color="#9eacbf"/><stop offset=".08" stop-color="#f9fcff"/><stop offset=".42" stop-color="#dae2ef"/><stop offset=".5" stop-color="#fff"/><stop offset=".66" stop-color="#b7c4d6"/><stop offset=".87" stop-color="#7e90a6"/><stop offset=".99" stop-color="#e6effd"/></linearGradient>
+<linearGradient id="glass" x2=".6" y2="1"><stop stop-color="#677d94"/><stop offset=".32" stop-color="#182b42"/><stop offset=".67" stop-color="#394b60"/><stop offset="1" stop-color="#0c1a29"/></linearGradient>
+<linearGradient id="hood" x2="1" y2=".4"><stop stop-color="#97a6bd"/><stop offset=".75" stop-color="#fcfeff"/><stop offset="1" stop-color="#c4ccd9"/></linearGradient>
+<radialGradient id="wheel"><stop stop-color="#415168"/><stop offset=".5" stop-color="#151f31"/><stop offset=".68" stop-color="#748197"/><stop offset=".7" stop-color="#101823"/><stop offset=".87" stop-color="#303844"/><stop offset="1" stop-color="#0c1015"/></radialGradient>
+<path id="spoke" fill="#d4dfeb" d="M1-4 5-17 0-18-2-3Z"/>
+<g id="tyre"><circle r="26" fill="url(#wheel)"/><g><use href="#spoke"/><use href="#spoke" transform="rotate(45)"/><use href="#spoke" transform="rotate(90)"/><use href="#spoke" transform="rotate(135)"/><use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(225)"/><use href="#spoke" transform="rotate(270)"/><use href="#spoke" transform="rotate(315)"/></g><circle r="5" fill="#7e8da2"/><circle r="3" fill="#273948"/></g>
+<filter id="blur"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<ellipse cx="170" cy="127" rx="152" ry="9" fill="#162839" opacity=".28" filter="url(#blur)"/>
+<path fill="#15212e" d="M23 91 59 70l223-9 40 17-7 21-21 13-192 14-67-5Z"/>
+<use href="#tyre" transform="translate(60 105) scale(.84 .93)"/><use href="#tyre" transform="translate(272 99) scale(.9 .98)"/><use href="#tyre" transform="translate(117 108) scale(.95 1.05)"/>
+<path fill="url(#metal)" stroke="#74859c" stroke-width="1.3" d="M17 114 13 89l9-17q6-8 66-19l48-29q19-9 59-9l88 5 15 6-1 4 17 23 4 22 6 4-3 18-20 11q-2-40-29-38-28 1-30 43l-94 9q-1-44-30-43-29 0-32 45l-62-5Z"/>
+<path d="M95 53q39-29 52-30l50-1-42 34Z" fill="url(#glass)"/>
+<path d="m165 56 39-30q10-5 72 0l26 26Z" fill="url(#glass)" stroke="#495c6e" stroke-width="3"/>
+<path d="M219 23 215 57h9l3-34ZM269 24l13 30h6l-11-30" fill="#17232e"/>
+<path d="m95 54 59 3-61 16-69-1Q40 63 95 54Z" fill="url(#hood)"/>
+<path fill="#253246" d="M13 89 25 76l57 5-9 24-54-3Z"/>
+<path fill="#060e1b" d="m18 91 6-10 49 4-5 14-49-1Z"/>
+<path d="m23 85 43 3m-46 2 44 3" stroke="#506279" stroke-width="2"/>
+<path fill="#253245" d="m59 81 16-6 35-6-15 18-23 2Z"/><path fill="#ecfbff" d="m64 81 39-9-11 10-14 4Z"/>
+<path d="m15 106 56 3 9 11-54-4Z" fill="#142031"/><path d="m20 108 40 3" stroke="white" stroke-width="2"/>
+<path fill="#fa3947" d="m286 58 29-3 3 13-15-1Z"/>
+<path d="m164 57-10 17 7 34 77-8 7-21 13-19m-38-2-3 44" stroke="#8190a0" fill="none"/>
+<path d="m144 68 159-9m-152 54 89-9" stroke="#f8ffff" stroke-width="3"/>
+<path fill="#24364c" d="m160 59-12-4 3-9 21 1 2 7-9 4Z"/>
+<path d="m197 65 13-1m28-1 10-1" stroke="#5e6d7c" stroke-linecap="round" stroke-width="3.5"/>
+<path d="M113 37q28-22 56-23l65-1 37 6" fill="none" stroke="#40526b" stroke-width="3"/>
+</svg>

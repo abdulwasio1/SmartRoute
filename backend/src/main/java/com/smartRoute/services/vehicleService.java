@@ -5,67 +5,44 @@ import com.smartRoute.dto.*;
 import com.smartRoute.entity.*;
 import com.smartRoute.repository.*;
 import jakarta.transaction.*;
-import jakarta.validation.Valid;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 
 @Service
 public class vehicleService {
-    vehicleRepo vehicle_Repo;
+    private final vehicleRepo vehicle_Repo;
 
     public vehicleService(vehicleRepo vehicle_Repo) {
         this.vehicle_Repo = vehicle_Repo;
     }
 
-    @Transactional
-    public void deleteVehicle(int id) {
-        vehicle vehicleFindByID  = vehicle_Repo.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with id " + id));
-        vehicle_Repo.delete(vehicleFindByID);
-
-        //Why find the vehicle first?
-        //
-        //Because we want to return 404 Not Found if the requested vehicle doesn't exist.
-
+    private vehicle requireVehicle(int id) {
+        return vehicle_Repo.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found with ID: " + id));
     }
 
-    public vehicleResponse updateVehicle(int id, @Valid vehicleRequest request) {
-        vehicle existingVehicle  = vehicle_Repo.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Vehicle not found  with id " + id));
-        //ab hame wo vehicle mil gye jisko update krna ha
-        //ab updated values kaha pare - wo values request variable ma pre han
-        //ab hame wo values request sa leke existingVehicle ma dalne ha
+    @Transactional
+    public void deleteVehicle(int id) {
+        vehicle_Repo.delete(requireVehicle(id));
+    }
 
-        mapRequestToEntity(request,existingVehicle);
-        // ab updated values existingVehicle ma aa gye han, ab hame inko database ma save krna through repo
-
-        vehicle updatedVehicle = vehicle_Repo.save(existingVehicle);
-        //ham updated vehicle ko save kr rhe ha
-        //now hame return response krna ha to hame vehicle ko response ma convert krna pare ga
-
-        return mapToResponse(existingVehicle);
+    @Transactional
+    public vehicleResponse updateVehicle(int id, vehicleRequest request) {
+        vehicle existing = requireVehicle(id);
+        validateVehicle(request);
+        mapRequestToEntity(request, existing);
+        return mapToResponse(vehicle_Repo.save(existing));
     }
 
     @Transactional
     public vehicleResponse createVehicle(vehicleRequest request) {
-
-        validateVehicle(request); //check the request is correct or not
-
-        vehicle vehicle = new vehicle(); //to convert request into vehicle object we create a empty object to save it
-
-        mapRequestToEntity(request, vehicle); //convert that request into that provided vehicle object
-        //so after that vehicle = some vehicle data that user provided
-
-        vehicle savedVehicle = vehicle_Repo.save(vehicle); //save that vehicle object, why we convert request into vehicle object bcz database methods require vehicle object as parameter not request
-
-        return mapToResponse(savedVehicle); //convert back that object into request bcz our controller again need JSON file to send to the UI
+        validateVehicle(request);
+        vehicle created = new vehicle();
+        mapRequestToEntity(request, created);
+        return mapToResponse(vehicle_Repo.save(created));
     }
-
-
 
     private vehicleResponse mapToResponse(vehicle savedVehicle) {
         return new vehicleResponse(
@@ -95,7 +72,7 @@ public class vehicleService {
         if(request.getType() == null) {
             throw new IllegalArgumentException("Vehicle is required");
         }
-        if (request.getName() == null) {
+        if (request.getName() == null || request.getName().isBlank()) {
             throw new IllegalArgumentException("Vehicle name is required");
         }
         if(isNegative(request.getBatteryCapacityKwh()) ||
@@ -106,7 +83,7 @@ public class vehicleService {
         }
 
         // for EV - we reject petrol values
-        if (request.getType() == vehicleType.EV){
+        if (vehicleType.isElectric(request.getType())){
             if (request.getBatteryCapacityKwh() == null || request.getBatteryCapacityKwh().compareTo(BigDecimal.ZERO) <= 0){
                 throw new IllegalArgumentException("Battery Capacity must be greater than 0");
             }
@@ -151,8 +128,8 @@ public class vehicleService {
 
     private void mapRequestToEntity(vehicleRequest request, vehicle vehicle) {
         // that's why we use getters in request
-        vehicle.setName(request.getName());
-        vehicle.setType(request.getType());
+        vehicle.setName(request.getName().strip());
+        vehicle.setType(vehicleType.isElectric(request.getType()) ? vehicleType.EV : request.getType());
 
         vehicle.setBatteryCapacityKwh(request.getBatteryCapacityKwh());
         vehicle.setEnergyConsumptionKwhPerKm(
@@ -165,9 +142,6 @@ public class vehicleService {
     }
 
     public vehicleResponse findVehicleByID(int id) {
-        vehicle veh = vehicle_Repo.findById(id).
-                orElseThrow(() ->  new ResourceNotFoundException("Vehicle not found with ID: " + id));
-        return mapToResponse(veh);
-
+        return mapToResponse(requireVehicle(id));
     }
 }

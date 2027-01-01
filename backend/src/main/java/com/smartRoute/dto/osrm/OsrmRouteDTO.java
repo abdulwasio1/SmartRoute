@@ -5,18 +5,18 @@ import lombok.Getter;
 @Getter
 public class OsrmRouteDTO {
 
-    private double distance;
-    private double duration;
+    private double distance = Double.NaN;
+    private double duration = Double.NaN;
     private OsrmGeometryDTO geometry;
 
     public OsrmRouteDTO() {}
 
-    public void setDistance(double distance) {
-        this.distance = distance;
+    public void setDistance(Number distance) {
+        this.distance = distance == null ? Double.NaN : distance.doubleValue();
     }
 
-    public void setDuration(double duration) {
-        this.duration = duration;
+    public void setDuration(Number duration) {
+        this.duration = duration == null ? Double.NaN : duration.doubleValue();
     }
 
     public void setGeometry(OsrmGeometryDTO geometry) {

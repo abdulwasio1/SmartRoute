@@ -1,7 +1,5 @@
-
 package com.smartRoute.Exceptions;
 
-import com.smartRoute.Exceptions.ResourceNotFoundException;
 import com.smartRoute.dto.errorResponse;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -9,13 +7,16 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.MethodArgumentNotValidException;
-import jakarta.persistence.EntityNotFoundException;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<errorResponse> unreadable(HttpMessageNotReadableException ex) {
+        return ResponseEntity.badRequest().body(new errorResponse(
+                400, "Bad Request", "Invalid request body. Check the field types and values."));
+    }
 
     // Resource not found: 404
     @ExceptionHandler(ResourceNotFoundException.class)
@@ -64,7 +65,7 @@ public class GlobalExceptionHandler {
         );
 
         return ResponseEntity
-                .status(HttpStatus.UNPROCESSABLE_ENTITY)
+                .status(HttpStatus.UNPROCESSABLE_CONTENT)
                 .body(error);
     }
 

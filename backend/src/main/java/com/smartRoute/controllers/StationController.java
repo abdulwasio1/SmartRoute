@@ -3,6 +3,7 @@ package com.smartRoute.controllers;
 
 import com.smartRoute.dto.StationRequestDTO;
 import com.smartRoute.dto.StationResponseDTO;
+import com.smartRoute.dto.StationDetailsDTO;
 import com.smartRoute.services.StationService;
 
 import jakarta.validation.Valid;
@@ -60,6 +61,11 @@ public class StationController {
                 stationService.getStationById(id);
 
         return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/{id}/details")
+    public StationDetailsDTO details(@PathVariable Long id) {
+        return stationService.details(id);
     }
 
     // Update station

@@ -4,7 +4,8 @@ package com.smartRoute.services;
 import com.smartRoute.Exceptions.ExternalServiceException;
 import com.smartRoute.dto.osrm.OsrmRouteResponseDTO;
 import com.smartRoute.dto.osrm.OsrmTableResponseDTO;
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
@@ -15,13 +16,13 @@ import java.util.StringJoiner;
 @Service
 public class OsrmService {
 
+    static final int TABLE_LIMIT = 20;
+
     private final RestClient osrmRestClient;
 
     public OsrmService(RestClient osrmRestClient) {
         this.osrmRestClient = osrmRestClient;
     }
-
-
 
     public OsrmRouteResponseDTO getRoute(
             double startLongitude,
@@ -37,7 +38,6 @@ public class OsrmService {
                 + ";" + destinationLongitude + "," + destinationLatitude
                 + "?alternatives=true&overview=full&geometries=geojson";
 
-
         OsrmRouteResponseDTO response;
 
         try {
@@ -46,15 +46,29 @@ public class OsrmService {
                     .retrieve()
                     .body(OsrmRouteResponseDTO.class);
 
-        } catch (ResourceAccessException ex) {
+        } catch (RestClientException ex) {
+            throw translateFailure(ex);
+        }
+        validateResponse(response);
+        return response;
+    }
 
-            throw new ExternalServiceException(
+    private RuntimeException translateFailure(RestClientException ex) {
+        if (ex instanceof RestClientResponseException response && response.getStatusCode().value() == 400) {
+            return new IllegalStateException("No road route was returned. Try nearby points on a drivable road.", ex);
+        }
+        if (ex instanceof ResourceAccessException) {
+
+            return new ExternalServiceException(
                     "Unable to connect to the OSRM routing service. Please try again later.",
                     ex
             );
         }
 
+        return new ExternalServiceException("Routing service unavailable. Please try again later.", ex);
+    }
 
+    private void validateResponse(OsrmRouteResponseDTO response) {
         if (response == null || !"Ok".equals(response.getCode())) {
             throw new IllegalStateException(
                     "OSRM could not calculate a valid route."
@@ -66,25 +80,22 @@ public class OsrmService {
                     "OSRM returned no routes."
             );
         }
-
-        return response;
     }
 
     private void validateCoordinates(double longitude, double latitude) {
 
-        if (longitude < -180 || longitude > 180) {
+        if (!Double.isFinite(longitude) || longitude < -180 || longitude > 180) {
             throw new IllegalArgumentException(
                     "Longitude must be between -180 and 180"
             );
         }
 
-        if (latitude < -90 || latitude > 90) {
+        if (!Double.isFinite(latitude) || latitude < -90 || latitude > 90) {
             throw new IllegalArgumentException(
                     "Latitude must be between -90 and 90"
             );
         }
     }
-
 
     public OsrmTableResponseDTO getTable(List<double[]> coordinates) {
 
@@ -94,9 +105,9 @@ public class OsrmService {
             );
         }
 
-        if (coordinates.size() > 20) {
+        if (coordinates.size() > TABLE_LIMIT) {
             throw new IllegalArgumentException(
-                    "Maximum 20 coordinates are allowed."
+                    "Maximum " + TABLE_LIMIT + " coordinates per table request."
             );
         }
 
@@ -153,12 +164,8 @@ public class OsrmService {
 
             return response;
 
-        } catch (org.springframework.web.client.ResourceAccessException ex) {
-
-            throw new com.smartRoute.Exceptions.ExternalServiceException(
-                    "Unable to connect to OSRM Table service.",
-                    ex
-            );
+        } catch (RestClientException ex) {
+            throw translateFailure(ex);
         }
     }
 

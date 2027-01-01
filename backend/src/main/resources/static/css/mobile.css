@@ -1,0 +1,639 @@
+@media (min-width: 1600px) {
+  :root {
+    --panel: 424px;
+    --pad: 36px;
+  }
+  .panel {
+    padding: 30px;
+  }
+  #panel-body {
+    gap: 26px;
+  }
+}
+@media (max-width: 1080px) {
+  :root {
+    --panel: 350px;
+    --pad: 18px;
+    --head: 68px;
+  }
+  header {
+    padding: 0 19px;
+  }
+  header nav {
+    position: static;
+    transform: none;
+    gap: 14px;
+  }
+  header nav a {
+    font-size: 13px;
+    padding-inline: 3px;
+    gap: 6px;
+  }
+  .utility {
+    gap: 6px;
+  }
+  .utility a span {
+    display: none;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand img {
+    width: 34px;
+    margin-right: 6px;
+  }
+  .panel {
+    padding: 21px;
+  }
+  .vehicle-choice .car {
+    width: 65px;
+  }
+  .map-tools {
+    right: 15px;
+  }
+}
+@media (min-width: 761px) and (max-height: 825px) {
+  :root {
+    --pad: 19px;
+    --head: 66px;
+  }
+  #panel-body {
+    gap: 16px;
+  }
+  .panel {
+    padding: 20px 23px;
+  }
+  .place {
+    min-height: 54px;
+  }
+  .places-pair:before {
+    top: 39px;
+    bottom: 39px;
+  }
+  .vehicle-choice {
+    min-height: 62px;
+    padding-block: 8px;
+  }
+  #level {
+    margin: 7px 0 3px;
+  }
+  .options {
+    padding-top: 15px;
+    gap: 12px;
+  }
+  .plan,
+  #busy {
+    min-height: 48px;
+  }
+}
+@media (min-width: 761px) and (max-height: 730px) {
+  :root {
+    --head: 61px;
+    --pad: 16px;
+  }
+  .panel {
+    padding: 15px 21px 17px;
+  }
+  #panel-body {
+    gap: 12px;
+  }
+  .title-row h1 {
+    font-size: 23px;
+  }
+  .vehicle-section > .row {
+    margin-bottom: 6px;
+  }
+  .options {
+    gap: 9px;
+    padding-top: 11px;
+  }
+  .place {
+    min-height: 51px;
+  }
+  .vehicle-choice {
+    min-height: 58px;
+    padding-block: 6px;
+  }
+  .stepper,
+  #priority {
+    min-height: 34px;
+    height: 34px;
+  }
+}
+@media (min-width: 761px) and (max-width: 920px) {
+  :root {
+    --panel: 326px;
+    --pad: 12px;
+  }
+  .panel {
+    padding-inline: 16px;
+  }
+  header nav a .icon {
+    display: none;
+  }
+  .utility i {
+    display: none;
+  }
+  header nav {
+    gap: 8px;
+  }
+  .map-summary {
+    font-size: 12px;
+    gap: 7px;
+  }
+  .map-tools {
+    bottom: 96px;
+  }
+  .map-tools .tool,
+  .map-tools .icon-btn {
+    width: 37px;
+  }
+  .map-tools .tool:is(button),
+  .map-tools .icon-btn {
+    height: 37px;
+  }
+  #priority {
+    width: 137px;
+  }
+  .directory .panel {
+    padding-inline: 17px;
+  }
+  .filters select,
+  .filters .secondary {
+    font-size: 11px;
+  }
+  .vehicle-choice {
+    gap: 6px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --head: 57px;
+    --foot: calc(61px + env(safe-area-inset-bottom));
+    --pad: 12px;
+  }
+  header {
+    padding: 0 14px;
+  }
+  header nav {
+    position: fixed;
+    z-index: 21;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--foot);
+    padding: 0 0 env(safe-area-inset-bottom);
+    box-shadow: 0 -1px 0 var(--line);
+    background: var(--surface);
+    gap: 0;
+  }
+  header nav a {
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 10.5px;
+    padding: 2px 0 0;
+  }
+  header nav a .icon {
+    width: 21px;
+    height: 21px;
+  }
+  header nav a[aria-current]:after {
+    bottom: auto;
+    top: 0;
+    left: 25%;
+    right: 25%;
+  }
+  main {
+    height: calc(100% - var(--head) - var(--foot));
+  }
+  .utility {
+    gap: 6px;
+  }
+  .utility i {
+    display: none;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .brand img {
+    width: 32px;
+  }
+  .page {
+    padding: 30px 18px 35px;
+  }
+  .page-title {
+    margin-bottom: 22px;
+    gap: 14px;
+  }
+  .page-title p {
+    font-size: 13px;
+  }
+  .card {
+    padding: 18px;
+  }
+  .narrow .card {
+    padding: 18px;
+  }
+  .subnav {
+    gap: 0;
+    margin-bottom: 20px;
+  }
+  .subnav a {
+    font-size: 13px;
+    padding: 10px 12px;
+  }
+  .reading article {
+    gap: 10px;
+  }
+  .reading .badge-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .reading article h3,
+  .reading summary {
+    font-size: 14px;
+  }
+  .reading p {
+    font-size: 13px;
+  }
+  .map-page {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+  }
+  #map-view {
+    flex: 1;
+    min-height: 0;
+    height: auto;
+  }
+  .panel,
+  .directory .panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    max-height: none;
+    height: clamp(275px, 52%, 535px);
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -4px 20px #172a451e;
+    padding: 0 20px 20px;
+    margin-top: -13px;
+    transition: height 0.28s ease;
+    z-index: 5;
+  }
+  .planner.collapsed .panel {
+    height: 58px;
+    overflow: hidden;
+  }
+  .collapsed .panel h1 {
+    font-size: 18px;
+  }
+  .collapsed .title-row {
+    margin-top: -3px;
+  }
+  .directory .panel {
+    padding: 17px 18px 0;
+    gap: 10px;
+    height: 52%;
+  }
+  .handle {
+    width: 100%;
+    height: 23px;
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    background: var(--surface);
+  }
+  .handle:after {
+    display: block;
+    margin: auto;
+    content: '';
+    background: var(--line);
+    width: 46px;
+    height: 5px;
+    border-radius: 6px;
+  }
+  #panel-body {
+    gap: 15px;
+  }
+  .title-row {
+    min-height: 25px;
+  }
+  .panel h1 {
+    font-size: 22px;
+  }
+  .vehicle-section > .row {
+    margin-bottom: 6px;
+  }
+  .place {
+    min-height: 50px;
+  }
+  .place b {
+    font-size: 14px;
+  }
+  .places-pair:before {
+    top: 37px;
+    bottom: 37px;
+  }
+  .place-field {
+    padding-right: 34px;
+  }
+  .places-pair {
+    gap: 7px;
+  }
+  .vehicle-choice {
+    min-height: 58px;
+    padding-block: 7px;
+    gap: 8px;
+  }
+  .vehicle-choice .car {
+    width: 66px;
+  }
+  #level {
+    margin: 5px 0;
+  }
+  .options {
+    gap: 12px;
+    padding-top: 13px;
+  }
+  .map-tools {
+    bottom: 39px;
+    gap: 7px;
+    right: 10px;
+  }
+  .map-tools .tool,
+  .map-tools .icon-btn {
+    width: 34px;
+    border-radius: 9px;
+  }
+  .map-tools .tool:is(button),
+  .map-tools .icon-btn {
+    height: 34px;
+  }
+  .map-tools .icon {
+    width: 16px;
+    height: 16px;
+  }
+  #map-top {
+    top: 10px;
+    right: 10px;
+  }
+  #map-bottom {
+    bottom: 37px;
+    left: 12px;
+    transform: none;
+  }
+  .map-summary,
+  .charger-switch,
+  .pick-message {
+    font-size: 11px;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 10px;
+  }
+  .map-summary strong {
+    font-size: 11px;
+  }
+  .map-summary .icon {
+    display: none;
+  }
+  .map-summary i {
+    height: 13px;
+    margin: 0;
+  }
+  .charger-switch i {
+    scale: 0.88;
+  }
+  .pin-name {
+    font-size: 11px;
+    padding: 5px 8px;
+    max-width: 100px;
+    left: 17px;
+    top: -24px;
+  }
+  .to .pin-name {
+    right: 16px;
+    left: auto;
+  }
+  .pin-dot {
+    scale: 0.8;
+    bottom: -3px;
+  }
+  .marker .bolt {
+    scale: 0.83;
+  }
+  .leaflet-container .leaflet-control-attribution {
+    font-size: 9px;
+    padding: 2px 5px 15px;
+    line-height: 1.2;
+  }
+  .map-tools #refit {
+    display: flex;
+  }
+  .leg {
+    font-size: 11.5px;
+  }
+  #toast {
+    bottom: calc(14px + var(--foot));
+  }
+  #dialog {
+    padding: 19px;
+  }
+  .quick button {
+    font-size: 11px;
+  }
+  .important {
+    margin-top: -6px;
+  }
+  .field-title {
+    font-size: 13px;
+  }
+  #priority {
+    width: 142px;
+  }
+  .trip-stats b {
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  .panel,
+  .directory .panel {
+    padding-inline: 14px;
+  }
+  .quick button {
+    font-size: 10px;
+  }
+  .vehicle-choice .car {
+    width: 48px;
+  }
+  .field-title {
+    gap: 5px;
+  }
+  .filters select,
+  .filters .secondary {
+    font-size: 10px;
+  }
+  .map-summary {
+    padding: 7px;
+  }
+}
+@media (max-width: 760px) and (max-height: 680px) {
+  .planner:not(.collapsed) .map-tools .tool:not(#refit),
+  .directory .map-tools .tool:not(#refit) {
+    display: none;
+  }
+  .map-tools {
+    bottom: 39px;
+  }
+  .planner:not(.collapsed) #map-bottom {
+    display: none;
+  }
+  .map-page:not(.collapsed) .leaflet-marker-icon .bolt {
+    scale: 0.65;
+  }
+  .map-page:not(.collapsed) .panel {
+    height: 50%;
+  }
+}
+@media (max-width: 760px) and (max-height: 480px) {
+  .panel,
+  .directory .panel {
+    height: 55%;
+  }
+  .planner:not(.collapsed) .charger-switch,
+  .map-tools,
+  #map-bottom {
+    display: none;
+  }
+  .planner.collapsed .map-tools {
+    display: flex;
+  }
+}
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light;
+    --surface: #fff;
+    --ink: #111;
+    --sub: #333;
+    --green: #005b4c;
+    --blue: #163c8a;
+    --soft: white;
+    --line: #bbb;
+    --bg: #fff;
+  }
+  body,
+  main,
+  .planner,
+  .panel {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+    display: block;
+  }
+  #map-view,
+  header nav,
+  header .utility,
+  .title-row,
+  .handle,
+  #whole,
+  #toast {
+    display: none;
+  }
+  .panel,
+  .planner.collapsed .panel {
+    position: static;
+    width: 100%;
+    height: auto;
+    box-shadow: none;
+    margin: 0;
+    padding: 12px;
+  }
+  .leg,
+  .stop,
+  .trip-stats {
+    break-inside: avoid;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@media (max-width: 760px), (max-height: 675px) {
+  .action-base {
+    position: sticky;
+    bottom: -20px;
+    margin-top: -5px;
+    padding: 10px 0 12px;
+    background: var(--surface);
+    box-shadow: 0 -10px 14px var(--surface);
+    z-index: 7;
+  }
+  .plan,
+  #busy {
+    min-height: 46px;
+  }
+  .collapsed .action-base {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .panel {
+    padding-bottom: 0;
+  }
+  .action-base {
+    bottom: 0;
+  }
+  .directory .panel {
+    padding-bottom: 0;
+  }
+  .planner .panel:has(.result-head) {
+    padding-bottom: 22px;
+  }
+}
+@media print {
+  .action-base {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  #play {
+    width: 31px;
+    height: 31px;
+  }
+  #map-bottom {
+    gap: 6px;
+  }
+}
+@media (max-width: 355px) {
+  .map-summary span:first-of-type,
+  .map-summary i {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .planner .panel {
+    scroll-padding: 26px 0 74px;
+  }
+  .planner .panel:has(.result-head) {
+    scroll-padding-bottom: 12px;
+  }
+  .panel .handle:hover:after,
+  .panel .handle:focus-visible:after {
+    background: var(--blue);
+  }
+  .directory .panel {
+    overflow-y: auto;
+  }
+  #station-list {
+    min-height: 95px;
+  }
+}
